@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JAFFA Travel & Tourism</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy:      #060d1a;
+            --navy-mid:  #0b1628;
+            --navy-soft: #0e1e35;
+            --blue:      #0a96d4;
+            --blue-glow: rgba(10,150,212,0.18);
+            --blue-dim:  rgba(10,150,212,0.55);
+            --blue-light:#7dcfee;
+            --cream:     #f0ece4;
+            --white:     #fdfcfa;
+            --muted:     #7a8899;
+            --border:    rgba(10,150,212,0.15);
+            --border-soft: rgba(255,255,255,0.06);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--navy);
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* ─── NOISE TEXTURE OVERLAY ─── */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 9990; opacity: 0.4;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 32px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: padding 0.4s ease, background 0.4s ease, backdrop-filter 0.4s ease;
+        }
+        nav.scrolled {
+            padding: 18px 64px;
+            background: rgba(6,13,26,0.90);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ─── LOGO (REDESIGNED) ─── */
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
+        /* Monogram box mark */
+        .nav-logo-mark {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(10,150,212,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+        /* Tiny corner accent */
+        .nav-logo-mark::before {
+            content: '';
+            position: absolute;
+            top: 3px; left: 3px; right: 3px; bottom: 3px;
+            border: 1px solid rgba(10,150,212,0.18);
+        }
+        .nav-logo-mark-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--blue);
+            line-height: 1;
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
+        }
+        .nav-logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+        .nav-logo-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 7px;
+            color: var(--blue);
+            text-transform: uppercase;
+        }
+        .nav-logo-sub {
+            font-family: 'Outfit', sans-serif;
+            font-size: 8px;
+            letter-spacing: 4px;
+            color: rgba(10,150,212,0.45);
+            text-transform: uppercase;
+            margin-top: 3px;
+            font-weight: 400;
+        }
+
+        .nav-links { display: flex; align-items: center; gap: 40px; }
+        .nav-links a {
+            color: rgba(253,252,250,0.5);
+            text-decoration: none; font-size: 11px;
+            font-weight: 400; letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover { color: var(--blue); }
+        .nav-cta {
+            border: 1px solid var(--border) !important;
+            padding: 10px 24px; border-radius: 2px;
+            color: var(--blue) !important;
+            transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease !important;
+        }
+        .nav-cta:hover {
+            background: var(--blue) !important;
+            color: var(--navy) !important;
+            box-shadow: 0 0 24px rgba(10,150,212,0.35) !important;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative; height: 100vh; min-height: 700px;
+            display: flex; align-items: flex-end; overflow: hidden;
+        }
+        .hero-video { position: absolute; inset: 0; z-index: 0; }
+        .hero-video video {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: brightness(0.28) saturate(0.6);
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(6,13,26,1) 0%, rgba(6,13,26,0.5) 45%, transparent 100%);
+            z-index: 1;
+        }
+        .hero-overlay::after {
+            content: '';
+            position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+            background: radial-gradient(ellipse at 20% 100%, rgba(10,150,212,0.08) 0%, transparent 70%);
+        }
+        .hero-content {
+            position: relative; z-index: 2;
+            padding: 0 64px 110px; max-width: 900px;
+        }
+        .hero-eyebrow {
+            display: flex; align-items: center; gap: 18px;
+            margin-bottom: 24px;
+            opacity: 0; animation: fadeUp 1s ease 0.3s forwards;
+        }
+        .hero-eyebrow span {
+            font-size: 10px; letter-spacing: 5px;
+            text-transform: uppercase; color: var(--blue); font-weight: 400;
+        }
+        .eyebrow-line { width: 52px; height: 1px; background: var(--blue); opacity: 0.5; }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5.4vw, 72px);
+            font-weight: 300; line-height: 1.05; letter-spacing: -1px;
+            margin-bottom: 24px;
+            opacity: 0; animation: fadeUp 1s ease 0.5s forwards;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .hero h1 em { font-style: italic; color: var(--blue-light); }
+        .hero-sub {
+            font-size: 14px; line-height: 1.85;
+            color: rgba(253,252,250,0.5); max-width: 440px;
+            opacity: 0; animation: fadeUp 1s ease 0.7s forwards;
+            font-weight: 300; letter-spacing: 0.2px;
+        }
+        .hero-scroll {
+            position: absolute; bottom: 44px; right: 64px; z-index: 2;
+            display: flex; flex-direction: column; align-items: center; gap: 14px;
+            opacity: 0; animation: fadeIn 1s ease 1.2s forwards;
+        }
+        .scroll-label {
+            font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+            color: rgba(253,252,250,0.25); writing-mode: vertical-rl;
+        }
+        .scroll-line {
+            width: 1px; height: 64px;
+            background: linear-gradient(to bottom, var(--blue), transparent);
+            animation: linePulse 2.2s ease infinite;
+        }
+        @keyframes linePulse {
+            0%,100% { opacity: 0.25; transform: scaleY(0.8); transform-origin: top; }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        /* ─── SECTION BASE ─── */
+        .section-inner { padding: 140px 64px; max-width: 1440px; margin: 0 auto; }
+
+        .label {
+            display: inline-flex; align-items: center; gap: 16px;
+            font-size: 10px; letter-spacing: 5px;
+            text-transform: uppercase; color: var(--blue);
+            margin-bottom: 26px; font-weight: 400;
+        }
+        .label::before { content: ''; width: 30px; height: 1px; background: var(--blue); opacity: 0.5; }
+
+        /* ─── ABOUT ─── */
+        #about { background: var(--navy); }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 110px; align-items: center;
+        }
+        .about-left h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 4.8vw, 62px);
+            font-weight: 300; line-height: 1.1; margin-bottom: 34px;
+        }
+        .about-left h2 em { font-style: italic; color: var(--blue-light); }
+        .about-left p {
+            font-size: 15px; line-height: 1.95;
+            color: rgba(253,252,250,0.55); margin-bottom: 42px;
+            font-weight: 300;
+        }
+        .play-btn {
+            display: inline-flex; align-items: center; gap: 18px;
+            text-decoration: none; color: var(--white);
+            font-size: 11px; letter-spacing: 3.5px; text-transform: uppercase;
+            margin-bottom: 52px;
+        }
+        .play-circle {
+            width: 58px; height: 58px;
+            border: 1px solid var(--blue); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.3s ease, transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+        .play-btn:hover .play-circle {
+            background: var(--blue);
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(10,150,212,0.4);
+        }
+        .play-circle svg path { fill: var(--blue); transition: fill 0.3s ease; }
+        .play-btn:hover .play-circle svg path { fill: var(--navy); }
+        .stat-row {
+            display: flex; gap: 52px;
+            border-top: 1px solid var(--border-soft); padding-top: 44px;
+        }
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px; font-weight: 300; color: var(--blue); line-height: 1;
+        }
+        .stat-lbl {
+            font-size: 10px; letter-spacing: 3px;
+            text-transform: uppercase; color: var(--muted); margin-top: 8px;
+        }
+        .about-right { position: relative; }
+        .img-stack { position: relative; height: 540px; }
+        .img-stack img { position: absolute; object-fit: cover; border-radius: 2px; }
+        .img-main {
+            width: 72%; height: 88%; left: 0; top: 0;
+            box-shadow: 40px 40px 80px rgba(0,0,0,0.55);
+        }
+        .img-accent {
+            width: 44%; height: 50%; right: 0; bottom: 0;
+            border: 4px solid var(--navy);
+            box-shadow: 20px 20px 50px rgba(0,0,0,0.45); z-index: 2;
+        }
+        .img-badge {
+            position: absolute; top: 34px; right: 0; z-index: 3;
+            background: var(--blue); color: var(--navy);
+            padding: 16px 22px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 10px; letter-spacing: 4px; text-transform: uppercase; font-weight: 500;
+        }
+        .img-stack::after {
+            content: '';
+            position: absolute; bottom: -20px; right: 20px;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(10,150,212,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ─── MISSION / VISION ─── */
+        #mission { background: var(--navy-mid); }
+        .mv-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 2px; background: var(--border);
+        }
+        .mv-card {
+            background: var(--navy-mid); padding: 76px 64px;
+            transition: background 0.4s ease;
+            position: relative; overflow: hidden;
+        }
+        .mv-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: var(--blue);
+            transform: scaleX(0); transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+        }
+        .mv-card:hover { background: rgba(10,150,212,0.04); }
+        .mv-card:hover::before { transform: scaleX(1); }
+        .mv-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 46px; font-weight: 300; letter-spacing: 2px;
+            color: var(--blue); margin-bottom: 26px;
+        }
+        .mv-card p { font-size: 15px; line-height: 1.95; color: rgba(253,252,250,0.55); font-weight: 300; }
+
+        /* ─── SERVICES ─── */
+        #services { background: var(--navy); }
+        .services-hdr {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            margin-bottom: 88px;
+        }
+        .services-hdr h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 4.5vw, 58px);
+            font-weight: 300; line-height: 1.1;
+        }
+        .services-hdr p {
+            max-width: 300px; font-size: 14px; line-height: 1.85;
+            color: var(--muted); text-align: right;
+        }
+        .services-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 1px; background: var(--border);
+        }
+        .s-card {
+            background: var(--navy); padding: 52px 36px;
+            position: relative; overflow: hidden;
+            transition: background 0.4s ease;
+        }
+        .s-card::after {
+            content: ''; position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px; background: var(--blue);
+            transition: width 0.55s cubic-bezier(0.16,1,0.3,1);
+        }
+        .s-card:hover { background: rgba(10,150,212,0.05); }
+        .s-card:hover::after { width: 100%; }
+        .s-icon { font-size: 28px; margin-bottom: 26px; display: block; }
+        .s-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px; font-weight: 400; margin-bottom: 12px; letter-spacing: 0.3px;
+        }
+        .s-card p { font-size: 13px; color: var(--muted); line-height: 1.75; }
+        .s-num {
+            position: absolute; top: 28px; right: 28px;
+            font-family: 'Playfair Display', serif;
+            font-size: 12px; color: rgba(10,150,212,0.2); letter-spacing: 2px;
+        }
+        .s-cta-card {
+            background: rgba(10,150,212,0.05) !important;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+        .s-cta-card:hover { background: rgba(10,150,212,0.09) !important; }
+        .s-cta-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px; font-weight: 300; color: var(--blue); line-height: 1.2;
+        }
+        .s-cta-text em { font-style: italic; color: rgba(10,150,212,0.4); }
+
+        /* ─── MARQUEE SECTION ─── */
+        .marquee-section {
+            background: var(--navy-mid);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .marquee-section::before,
+        .marquee-section::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 160px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .marquee-section::before {
+            left: 0;
+            background: linear-gradient(to right, var(--navy-mid), transparent);
+        }
+        .marquee-section::after {
+            right: 0;
+            background: linear-gradient(to left, var(--navy-mid), transparent);
+        }
+        .marquee-track {
+            display: flex;
+            align-items: center;
+            padding: 32px 0;
+        }
+        .marquee-track:first-child {
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .marquee-inner {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            flex-shrink: 0;
+            animation: marquee-ltr 55s linear infinite;
+            white-space: nowrap;
+        }
+        .marquee-track.rtl .marquee-inner {
+            animation: marquee-rtl 65s linear infinite;
+        }
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 24px;
+            padding: 0 52px;
+            font-family: 'Playfair Display', serif;
+            font-size: 13px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(253,252,250,0.28);
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+        .marquee-item:hover { color: rgba(253,252,250,0.65); }
+        .marquee-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--blue);
+            opacity: 0.4;
+            flex-shrink: 0;
+        }
+        .marquee-item.accent {
+            color: rgba(10,150,212,0.55);
+            font-style: italic;
+        }
+        .marquee-item.accent:hover { color: var(--blue); }
+
+        @keyframes marquee-ltr {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes marquee-rtl {
+            0%   { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+        .marquee-track:hover .marquee-inner { animation-play-state: paused; }
+
+        /* ─── FEATURES ─── */
+        #features { background: var(--navy-soft); }
+        .feat-row {
+            display: grid; grid-template-columns: 1fr 1fr;
+            min-height: 500px; margin-bottom: 2px;
+        }
+        .feat-row:last-child { margin-bottom: 0; }
+        .feat-text {
+            padding: 88px 76px;
+            display: flex; flex-direction: column; justify-content: center;
+            background: var(--navy-soft);
+        }
+        .feat-row.alt .feat-text { order: 2; background: rgba(10,150,212,0.03); }
+        .feat-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px; font-weight: 300; line-height: 1.2; margin-bottom: 22px;
+        }
+        .feat-divider { width: 44px; height: 1px; background: var(--blue); opacity: 0.5; margin-bottom: 22px; }
+        .feat-text p { font-size: 15px; line-height: 1.95; color: rgba(253,252,250,0.55); font-weight: 300; }
+        .feat-img { overflow: hidden; }
+        .feat-img img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: brightness(0.6) saturate(0.75);
+            transition: transform 0.9s cubic-bezier(0.16,1,0.3,1), filter 0.5s ease;
+        }
+        .feat-row:hover .feat-img img { transform: scale(1.05); filter: brightness(0.75) saturate(0.88); }
+
+        /* ─── CERTIFICATES ─── */
+        #certificates { background: var(--navy); }
+        .cert-hdr { text-align: center; margin-bottom: 84px; }
+        .cert-hdr .label { display: inline-flex; justify-content: center; }
+        .cert-hdr h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 4vw, 52px); font-weight: 300;
+        }
+        .cert-hdr p { color: var(--muted); font-size: 14px; max-width: 460px; margin: 18px auto 0; line-height: 1.85; }
+        .cert-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr);
+            gap: 1px; background: var(--border);
+        }
+        .cert-card {
+            background: var(--navy); padding: 36px 22px;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.3s ease;
+        }
+        .cert-card:hover { background: rgba(10,150,212,0.05); }
+        .cert-card img {
+            width: 100%; max-height: 110px; object-fit: contain;
+            opacity: 0.55; filter: grayscale(20%);
+            transition: opacity 0.35s ease, transform 0.45s ease, filter 0.35s ease;
+        }
+        .cert-card:hover img { opacity: 1; filter: none; transform: scale(1.07); }
+
+        /* ─── CTA BANNER ─── */
+        .cta-banner {
+            background: var(--blue); padding: 96px 64px;
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .cta-banner::before {
+            content: 'JAFFA';
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 280px; font-weight: 600;
+            color: rgba(6,13,26,0.08);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap; pointer-events: none;
+            letter-spacing: 20px;
+        }
+        .cta-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 64px);
+            font-weight: 300; color: var(--navy); letter-spacing: 1px;
+            position: relative; z-index: 1;
+        }
+        .cta-banner p {
+            color: rgba(6,13,26,0.5); font-size: 15px;
+            margin-top: 14px; position: relative; z-index: 1;
+        }
+
+        /* ─── MAP ─── */
+        .map-strip { height: 300px; overflow: hidden; }
+        .map-strip iframe {
+            width: 100%; height: 100%; border: 0;
+            filter: grayscale(100%) invert(92%) contrast(85%) hue-rotate(180deg);
+            opacity: 0.35;
+        }
+
+        /* ─── FOOTER ─── */
+        footer { background: #03080f; padding: 110px 64px 52px; }
+        .footer-grid {
+            display: grid; grid-template-columns: 1.5fr 1fr 1.8fr;
+            gap: 88px; padding-bottom: 88px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .foot-brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px; font-weight: 500; letter-spacing: 6px;
+            color: var(--blue); display: block; margin-bottom: 22px;
+        }
+        .footer-brand p { font-size: 14px; line-height: 1.85; color: var(--muted); max-width: 290px; font-weight: 300; }
+        .footer-col h4 {
+            font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+            color: var(--blue); margin-bottom: 32px; font-weight: 400;
+        }
+        .c-item {
+            display: flex; align-items: flex-start; gap: 16px;
+            margin-bottom: 24px; color: rgba(253,252,250,0.55); font-size: 14px; line-height: 1.65;
+        }
+        .c-item a { color: inherit; text-decoration: none; transition: color 0.3s ease; }
+        .c-item a:hover { color: var(--blue); }
+        .c-icon {
+            width: 36px; height: 36px;
+            border: 1px solid var(--border); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; flex-shrink: 0; transition: border-color 0.3s ease;
+        }
+        .c-item:hover .c-icon { border-color: var(--blue); }
+        .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+        .f-field { display: flex; flex-direction: column; gap: 7px; }
+        .f-field.full { grid-column: 1 / -1; }
+        .f-field label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+        .f-field input, .f-field textarea {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07); border-radius: 2px;
+            padding: 12px 15px; color: var(--white);
+            font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 300;
+            outline: none; transition: border-color 0.3s ease; width: 100%;
+        }
+        .f-field input:focus, .f-field textarea:focus { border-color: rgba(10,150,212,0.4); }
+        .f-field input::placeholder, .f-field textarea::placeholder { color: rgba(255,255,255,0.16); }
+        .f-field textarea { resize: none; height: 100px; }
+        .btn-send {
+            margin-top: 20px;
+            display: inline-flex; align-items: center; gap: 12px;
+            border: 1px solid var(--blue); background: transparent;
+            color: var(--blue); padding: 13px 30px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 10px; letter-spacing: 3.5px; text-transform: uppercase;
+            transition: background 0.3s ease, color 0.3s ease,
+                          box-shadow 0.3s ease; border-radius: 1px;
+        }
+        .btn-send:hover {
+            background: var(--blue); color: var(--navy);
+            box-shadow: 0 0 28px rgba(10,150,212,0.35);
+        }
+        .footer-bottom {
+            display: flex; justify-content: space-between; align-items: center; padding-top: 44px;
+        }
+        .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.2); font-weight: 300; }
+
+        /* ─── BACK TO TOP ─── */
+        #backTop {
+            position: fixed; bottom: 32px; right: 32px;
+            width: 48px; height: 48px;
+            border: 1px solid var(--blue); background: rgba(6,13,26,0.9);
+            backdrop-filter: blur(14px); color: var(--blue);
+            display: none; align-items: center; justify-content: center;
+            z-index: 999; border-radius: 2px;
+            transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        #backTop:hover {
+            background: var(--blue); color: var(--navy);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(10,150,212,0.35);
+        }
+
+        /* ─── MODAL ─── */
+        .modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(3,8,15,0.96); z-index: 9999;
+            align-items: center; justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+        .modal.open { display: flex; }
+        .modal-inner { position: relative; width: 90%; max-width: 960px; }
+        .modal-inner iframe { width: 100%; aspect-ratio: 16/9; border-radius: 2px; }
+        .modal-close {
+            position: absolute; top: -50px; right: 0;
+            background: none; border: none; color: var(--white);
+            font-size: 24px; opacity: 0.45; transition: opacity 0.3s ease;
+        }
+        .modal-close:hover { opacity: 1; }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(32px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .reveal {
+            opacity: 0; transform: translateY(38px);
+            transition: opacity 0.95s cubic-bezier(0.16,1,0.3,1),
+                        transform 0.95s cubic-bezier(0.16,1,0.3,1);
+        }
+        .reveal.visible { opacity: 1; transform: none; }
+        .r1 { transition-delay: 0.1s; }
+        .r2 { transition-delay: 0.22s; }
+        .r3 { transition-delay: 0.34s; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1100px) {
+            .cert-grid { grid-template-columns: repeat(4, 1fr); }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 900px) {
+            nav { padding: 22px 28px; }
+            nav.scrolled { padding: 14px 28px; }
+            .section-inner { padding: 96px 28px; }
+            .hero-content { padding: 0 28px 88px; }
+            .hero-scroll { right: 28px; }
+            .about-grid, .mv-grid, .feat-row { grid-template-columns: 1fr; }
+            .feat-row.alt .feat-text { order: 0; }
+            .feat-img { height: 320px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 56px; }
+            .services-hdr { flex-direction: column; align-items: flex-start; gap: 18px; }
+            .services-hdr p { text-align: left; }
+            .cert-grid { grid-template-columns: repeat(3, 1fr); }
+            .f-row { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 14px; }
+            .img-stack { height: 360px; }
+            .marquee-section::before,
+            .marquee-section::after { width: 60px; }
+        }
+        @media (max-width: 600px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .cert-grid { grid-template-columns: repeat(2, 1fr); }
+            .mv-card { padding: 52px 28px; }
+            .stat-row { flex-direction: column; gap: 28px; }
+            .feat-text { padding: 56px 28px; }
+            .cta-banner { padding: 72px 28px; }
+            footer { padding: 88px 28px 44px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <!-- REDESIGNED LOGO: monogram box mark -->
+    <a href="#top" class="nav-logo">
+        <div class="nav-logo-mark">
+            <span class="nav-logo-mark-letter">J</span>
+        </div>
+        <div class="nav-logo-text">
+            <span class="nav-logo-main">JAFFA</span>
+            <span class="nav-logo-sub">Travel &amp; Tourism</span>
+        </div>
+    </a>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+    <div class="hero-video">
+        <video autoplay muted loop playsinline>
+            <source src="files/album/bg_iceland.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-eyebrow">
+            <div class="eyebrow-line"></div>
+            <span>Erbil · Kurdistan Region</span>
+        </div>
+        <h1 id="heroTitle">Strategic Travel.<br><em>Trusted Partnerships.</em></h1>
+        <p class="hero-sub">Delivering aviation representation and premium travel services across Kurdistan and international markets.</p>
+    </div>
+    <div class="hero-scroll">
+        <span class="scroll-label">Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="section-inner">
+        <div class="about-grid">
+            <div class="about-left">
+                <div class="label reveal">Who We Are</div>
+                <h2 class="reveal r1">Industry Knowledge.<br><em>Regional Expertise.</em></h2>
+                <p class="reveal r2">JAFFA TRAVEL is a specialized travel and tourism company operating across aviation, destination marketing, and travel services. We support airlines, tourism authorities, and industry partners through sales representation, market entry strategies, and long-term partnerships built on integrity and deep market understanding.</p>
+                <a class="play-btn reveal r2" href="#" onclick="openVideo(); return false;">
+                    <div class="play-circle">
+                        <svg width="13" height="15" viewBox="0 0 13 15" fill="none">
+                            <path d="M1 1l11 6.5-11 6.5V1z" fill="var(--blue)"/>
+                        </svg>
+                    </div>
+                    <span style="font-size:10px; letter-spacing:3.5px; color:var(--muted);">Watch Our Story</span>
+                </a>
+                <div class="stat-row reveal r3">
+                    <div>
+                        <div class="stat-num">15+</div>
+                        <div class="stat-lbl">Years Active</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">7+</div>
+                        <div class="stat-lbl">Global Partners</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">1</div>
+                        <div class="stat-lbl">Region Mastered</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-right reveal r2">
+                <div class="img-stack">
+                    <img class="img-main" src="files/album/img/3.jpg" alt="JAFFA Travel">
+                    <img class="img-accent" src="files/album/img/2.jpg" alt="JAFFA Travel">
+                    <div class="img-badge">Est. Erbil</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MISSION / VISION -->
+<section id="mission">
+    <div class="section-inner">
+        <div class="label reveal" style="margin-bottom: 56px;">Our Foundation</div>
+        <div class="mv-grid reveal r1">
+            <div class="mv-card">
+                <h3>Mission</h3>
+                <p>Our mission is to be the leading provider of travel and tourism services in Kurdistan, delivering exceptional experiences and unparalleled service. We are committed to excellence and innovation, aiming to exceed expectations in every journey we facilitate.</p>
+            </div>
+            <div class="mv-card">
+                <h3>Vision</h3>
+                <p>Our vision is to be recognized as the premier travel and tourism company in Kurdistan. Through continuous improvement, dedication, and a relentless pursuit of customer satisfaction, we strive to achieve the top position among industry leaders.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <div class="section-inner">
+        <div class="services-hdr">
+            <div>
+                <div class="label reveal">What We Offer</div>
+                <h2 class="reveal r1">Services &amp;<br>Partnerships</h2>
+            </div>
+            <p class="reveal r2">Trusted collaborations delivering complete travel solutions for every journey, worldwide.</p>
+        </div>
+        <div class="services-grid">
+            <div class="s-card reveal"><span class="s-num">01</span><span class="s-icon">✈️</span><h4>Airline Ticketing</h4><p>Competitive global flight bookings with access to all major carriers and regional routes.</p></div>
+            <div class="s-card reveal r1"><span class="s-num">02</span><span class="s-icon">🛂</span><h4>Visa Services</h4><p>Professional visa processing support for smooth, stress-free international travel.</p></div>
+            <div class="s-card reveal r2"><span class="s-num">03</span><span class="s-icon">🏨</span><h4>Hotel Reservations</h4><p>Worldwide accommodation partners from boutique properties to luxury resorts.</p></div>
+            <div class="s-card reveal r3"><span class="s-num">04</span><span class="s-icon">🛡️</span><h4>Travel Insurance</h4><p>Reliable protection for every journey, ensuring complete peace of mind.</p></div>
+            <div class="s-card reveal"><span class="s-num">05</span><span class="s-icon">🧳</span><h4>Travel Packages</h4><p>Curated experiences and tours crafted around your preferences and schedule.</p></div>
+            <div class="s-card reveal r1"><span class="s-num">06</span><span class="s-icon">🚆</span><h4>Train Services</h4><p>Efficient international rail booking across major European and Asian corridors.</p></div>
+            <div class="s-card reveal r2"><span class="s-num">07</span><span class="s-icon">🛥️</span><h4>Yacht Rentals</h4><p>Luxury private maritime experiences for exclusive getaways and events.</p></div>
+            <div class="s-card s-cta-card reveal r3">
+                <div class="s-cta-text">You dream it,<br><em>We plan it.</em></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── MARQUEE SECTION ─── -->
+<div class="marquee-section reveal">
+    <!-- Track 1: LTR — Destinations -->
+    <div class="marquee-track">
+        <div class="marquee-inner" id="marquee1">
+            <span class="marquee-item">Dubai<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Airline Ticketing</span>
+            <span class="marquee-item">Istanbul<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Visa Services</span>
+            <span class="marquee-item">Doha<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Hotel Reservations</span>
+            <span class="marquee-item">London<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Travel Packages</span>
+            <span class="marquee-item">Beirut<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Travel Insurance</span>
+            <span class="marquee-item">Vienna<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Train Services</span>
+            <span class="marquee-item">Amman<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Yacht Rentals</span>
+            <span class="marquee-item">Paris<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Group Tours</span>
+            <span class="marquee-item">Rome<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Corporate Travel</span>
+            <span class="marquee-item">Athens<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Honeymoon Packages</span>
+            <span class="marquee-item">Barcelona<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">VIP Services</span>
+            <span class="marquee-item">Cairo<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">City Breaks</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="marquee-item">Dubai<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Airline Ticketing</span>
+            <span class="marquee-item">Istanbul<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Visa Services</span>
+            <span class="marquee-item">Doha<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Hotel Reservations</span>
+            <span class="marquee-item">London<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Travel Packages</span>
+            <span class="marquee-item">Beirut<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Travel Insurance</span>
+            <span class="marquee-item">Vienna<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Train Services</span>
+            <span class="marquee-item">Amman<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Yacht Rentals</span>
+            <span class="marquee-item">Paris<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Group Tours</span>
+            <span class="marquee-item">Rome<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Corporate Travel</span>
+            <span class="marquee-item">Athens<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Honeymoon Packages</span>
+            <span class="marquee-item">Barcelona<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">VIP Services</span>
+            <span class="marquee-item">Cairo<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">City Breaks</span>
+        </div>
+    </div>
+    <!-- Track 2: RTL — Airlines & Partners -->
+    <div class="marquee-track rtl">
+        <div class="marquee-inner">
+            <span class="marquee-item">Qatar Airways<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Trusted Since 2009</span>
+            <span class="marquee-item">Turkish Airlines<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Kurdistan Region</span>
+            <span class="marquee-item">Emirates<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">15+ Years of Excellence</span>
+            <span class="marquee-item">Air Arabia<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Erbil · Iraq</span>
+            <span class="marquee-item">Mahan Air<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Your Journey, Our Mission</span>
+            <span class="marquee-item">Fly Erbil<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Premium Service</span>
+            <span class="marquee-item">Flydubai<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Regional Connections</span>
+            <span class="marquee-item">Gulf Air<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Seamless Journeys</span>
+            <span class="marquee-item">Pegasus Airlines<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Affordable Excellence</span>
+            <span class="marquee-item">Iraqi Airways<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Local Roots</span>
+            <span class="marquee-item">Lufthansa<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Global Reach</span>
+            <span class="marquee-item">Air France<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">European Gateways</span>
+            <span class="marquee-item">Etihad Airways<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">World Class Travel</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="marquee-item">Qatar Airways<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Trusted Since 2009</span>
+            <span class="marquee-item">Turkish Airlines<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Kurdistan Region</span>
+            <span class="marquee-item">Emirates<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">15+ Years of Excellence</span>
+            <span class="marquee-item">Air Arabia<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Erbil · Iraq</span>
+            <span class="marquee-item">Mahan Air<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Your Journey, Our Mission</span>
+            <span class="marquee-item">Fly Erbil<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Premium Service</span>
+            <span class="marquee-item">Flydubai<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Regional Connections</span>
+            <span class="marquee-item">Gulf Air<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Seamless Journeys</span>
+            <span class="marquee-item">Pegasus Airlines<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Affordable Excellence</span>
+            <span class="marquee-item">Iraqi Airways<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Local Roots</span>
+            <span class="marquee-item">Lufthansa<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">Global Reach</span>
+            <span class="marquee-item">Air France<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">European Gateways</span>
+            <span class="marquee-item">Etihad Airways<span class="marquee-dot"></span></span>
+            <span class="marquee-item accent">World Class Travel</span>
+        </div>
+    </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+    <div class="feat-row reveal">
+        <div class="feat-text">
+            <div class="label" style="margin-bottom:20px;">Our Approach</div>
+            <h3>Customer-Centric Travel</h3>
+            <div class="feat-divider"></div>
+            <p>At the heart of our business is a dedication to enhancing your travel experience. From personalized services to a seamless booking process, we prioritize your needs to make every journey enjoyable and stress-free.</p>
+        </div>
+        <div class="feat-img"><img src="files/album/img/S5-1.jpg" alt="Customer-centric travel"></div>
+    </div>
+    <div class="feat-row alt reveal">
+        <div class="feat-text">
+            <div class="label" style="margin-bottom:20px;">Our Network</div>
+            <h3>Trusted Global Partner</h3>
+            <div class="feat-divider"></div>
+            <p>As a leading regional travel company, we are trusted for reliability and excellence. Our strong partnerships with airlines, hotels, and service providers ensure your journey is well-coordinated and entirely hassle-free.</p>
+        </div>
+        <div class="feat-img"><img src="files/album/img/S5-2.jpg" alt="Global partner"></div>
+    </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+    <div class="section-inner">
+        <div class="cert-hdr">
+            <div class="label reveal">Recognition</div>
+            <h2 class="reveal r1">Certificates &amp; Awards</h2>
+            <p class="reveal r2">Recognized by leading airlines and global partners for excellence, performance, and trusted service.</p>
+        </div>
+        <div class="cert-grid reveal r1">
+            <div class="cert-card"><img src="files/certificate/G9.png" alt="Air Arabia"></div>
+            <div class="cert-card"><img src="files/certificate/G92.png" alt="Air Arabia 2"></div>
+            <div class="cert-card"><img src="files/certificate/QR.png" alt="Qatar Airways"></div>
+            <div class="cert-card"><img src="files/certificate/TK.png" alt="Turkish Airlines"></div>
+            <div class="cert-card"><img src="files/certificate/UD.png" alt="Fly Erbil"></div>
+            <div class="cert-card"><img src="files/certificate/W5.png" alt="Mahan Air"></div>
+            <div class="cert-card"><img src="files/certificate/EK.png" alt="Emirates"></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner reveal">
+    <h2>You dream it, We plan it.</h2>
+    <p>Let us craft your next journey — reach out today.</p>
+</div>
+
+<!-- MAP -->
+<div class="map-strip">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3219.0917213228645!2d43.976990099999995!3d36.212965499999996!2m3!1f0!2f0!2f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x400719d3be085513%3A0xe7074476b78e3a83!2sJaffa%20Travel!5e0!3m2!1sen!2siq!4v1769928652684!5m2!1sen!2siq" allowfullscreen loading="lazy"></iframe>
+</div>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <span class="foot-brand-name">JAFFA</span>
+            <p>Specialized travel and tourism company operating across aviation, destination marketing, and travel services in Kurdistan and international markets.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Get In Touch</h4>
+            <div class="c-item"><div class="c-icon">📍</div><span>Erbil, Kurdistan Region, Iraq</span></div>
+            <div class="c-item"><div class="c-icon">📞</div><a href="https://wa.me/9647504516700" target="_blank">+964 750 451 6700</a></div>
+            <div class="c-item"><div class="c-icon">✉️</div><a href="mailto:contact@jaffatravel.net">contact@jaffatravel.net</a></div>
+        </div>
+        <div class="footer-col">
+            <h4>Send A Message</h4>
+            <form action="https://fabform.io/f/xxxxx" method="post">
+                <div class="f-row">
+                    <div class="f-field"><label>Email</label><input type="email" name="email" placeholder="name@example.com" required></div>
+                    <div class="f-field"><label>Subject</label><input type="text" name="subject" placeholder="How can we help?" required></div>
+                </div>
+                <div class="f-field full"><label>Message</label><textarea name="message" placeholder="Leave us a message..." required></textarea></div>
+                <button type="submit" class="btn-send">
+                    Send Message
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© <span id="year"></span> JAFFA Travel & Tourism. All rights reserved.</p>
+        <p style="font-size:10px; letter-spacing:4px; color:rgba(255,255,255,0.12);">ERBIL · KURDISTAN · IRAQ</p>
+    </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <path d="M9 13V5M4 9l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+</button>
+
+<!-- VIDEO MODAL -->
+<div class="modal" id="videoModal" onclick="closeVideo()">
+    <div class="modal-inner" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeVideo()">✕</button>
+        <iframe id="youtubeVideo" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+</div>
+
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Nav + back-to-top on scroll
+    const nav = document.getElementById('nav');
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+        backTop.style.display = window.scrollY > 500 ? 'flex' : 'none';
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+        });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Hero word cycling
+    const words = ["Partnerships.", "Collaborations.", "Connections.", "Alliances."];
+    let wi = 0;
+    const ht = document.getElementById('heroTitle');
+    if (ht) {
+        ht.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        setInterval(() => {
+            wi = (wi + 1) % words.length;
+            ht.style.opacity = '0.15';
+            ht.style.transform = 'translateY(12px)';
+            setTimeout(() => {
+                ht.innerHTML = `Strategic Travel.<br><em>${words[wi]}</em>`;
+                ht.style.opacity = '1';
+                ht.style.transform = 'translateY(0)';
+            }, 420);
+        }, 3500);
+    }
+
+    // Video modal
+    function openVideo() {
+        document.getElementById('youtubeVideo').src = 'https://www.youtube-nocookie.com/embed/zxxtvulQqGs?autoplay=1&controls=0';
+        document.getElementById('videoModal').classList.add('open');
+    }
+    function closeVideo() {
+        document.getElementById('youtubeVideo').src = '';
+        document.getElementById('videoModal').classList.remove('open');
+    }
+
+    // Security
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+</script>
+</body>
+</html>
